@@ -125,6 +125,40 @@ footer a{color:var(--primary);margin:0 8px}
   .preview{border:0;padding:0;margin:0}
   .resume-paper{border:0;padding:15mm;max-width:none}
 }
+.record-card{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin:16px 0;
+  background:#fcfbff;
+}
+.record-card h3{
+  margin:0 0 14px;
+  font-size:16px;
+}
+.record-actions{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:12px;
+}
+.btn-delete{
+  background:#fff0f0;
+  color:#c43d3d;
+  border:1px solid #f2d1d1;
+  border-radius:8px;
+  padding:9px 14px;
+  cursor:pointer;
+}
+.btn-add{
+  background:var(--secondary);
+  color:var(--primary);
+  border:1px dashed var(--primary);
+  border-radius:9px;
+  padding:12px;
+  width:100%;
+  cursor:pointer;
+  font-weight:650;
+}
 </style>
 </head>
 <body>
@@ -176,6 +210,7 @@ footer a{color:var(--primary);margin:0 8px}
   <p id="help">依照步驟填寫資料，完成後可使用列印功能另存為 PDF。</p>
 </footer>
 
+
 <script>
 const STORAGE_KEY = "resumego_v2_resume";
 
@@ -190,27 +225,57 @@ const steps = [
 ];
 
 const defaultData = {
-  template:"modern",
-  name:"",
-  email:"",
-  phone:"",
-  location:"",
-  job:"",
-  education:"",
-  experience:"",
-  skills:"",
-  introduction:"",
-  projects:""
+  template: "modern",
+  name: "",
+  email: "",
+  phone: "",
+  location: "",
+  job: "",
+  education: "",
+  experience: "",
+  educationEntries: [],
+  experienceEntries: [],
+  skills: "",
+  introduction: "",
+  projects: ""
 };
 
 let data = {...defaultData};
 let currentStep = 0;
 
+// 讀取舊版資料，並轉換成多筆紀錄格式
 try {
   const saved = localStorage.getItem(STORAGE_KEY);
-  if(saved) data = {...defaultData,...JSON.parse(saved)};
+
+  if (saved) {
+    const oldData = JSON.parse(saved);
+    data = {...defaultData, ...oldData};
+
+    if (!Array.isArray(data.educationEntries)) {
+      data.educationEntries = data.education
+        ? [{
+            school: "",
+            department: "",
+            degree: "",
+            period: "",
+            description: data.education
+          }]
+        : [];
+    }
+
+    if (!Array.isArray(data.experienceEntries)) {
+      data.experienceEntries = data.experience
+        ? [{
+            company: "",
+            title: "",
+            period: "",
+            description: data.experience
+          }]
+        : [];
+    }
+  }
 } catch(e) {
-  console.warn("無法讀取本機履歷資料",e);
+  console.warn("無法讀取本機履歷資料", e);
 }
 
 const formArea = document.getElementById("formArea");
@@ -219,14 +284,17 @@ const progressBar = document.getElementById("progressBar");
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[char]);
 }
 
 function saveData() {
   try {
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     document.getElementById("saveStatus").textContent =
       "✓ 已自動儲存於目前瀏覽器";
   } catch(e) {
@@ -235,110 +303,216 @@ function saveData() {
   }
 }
 
-function renderNav() {
-  stepNav.innerHTML = steps.map((name,index)=>`
-    <button type="button"
-      class="step ${index===currentStep?"active":""} ${index<currentStep?"done":""}"
-      data-step="${index}">
-      <span class="number">${index<currentStep?"✓":index+1}</span>
-      <span class="label-text">${name}</span>
-    </button>
-  `).join("");
-
-  stepNav.querySelectorAll("[data-step]").forEach(button=>{
-    button.addEventListener("click",()=>{
-      currentStep=Number(button.dataset.step);
-      render();
-    });
-  });
-}
-
-function field(label,key,placeholder="",type="text",hint="") {
+function field(label, key, placeholder="", type="text") {
   return `
     <div class="field">
       <label for="${key}">${label}</label>
       <input id="${key}" data-field="${key}" type="${type}"
         value="${escapeHTML(data[key])}"
         placeholder="${escapeHTML(placeholder)}">
-      ${hint?`<div class="hint">${hint}</div>`:""}
     </div>`;
 }
 
-function area(label,key,placeholder,hint="") {
+function area(label, key, placeholder) {
   return `
     <div class="field">
       <label for="${key}">${label}</label>
       <textarea id="${key}" data-field="${key}"
         placeholder="${escapeHTML(placeholder)}">${escapeHTML(data[key])}</textarea>
-      ${hint?`<div class="hint">${hint}</div>`:""}
     </div>`;
+}
+
+function renderNav() {
+  stepNav.innerHTML = steps.map((name, index) => `
+    <button type="button"
+      class="step ${index === currentStep ? "active" : ""} ${index < currentStep ? "done" : ""}"
+      data-step="${index}">
+      <span class="number">${index < currentStep ? "✓" : index + 1}</span>
+      <span class="label-text">${name}</span>
+    </button>
+  `).join("");
+
+  stepNav.querySelectorAll("[data-step]").forEach(button => {
+    button.addEventListener("click", () => {
+      currentStep = Number(button.dataset.step);
+      render();
+    });
+  });
+}
+
+function renderEducationEntries() {
+  if (data.educationEntries.length === 0) {
+    return `<p class="hint">目前尚未新增學歷，可以點擊下方按鈕新增。</p>`;
+  }
+
+  return data.educationEntries.map((item, index) => `
+    <div class="record-card">
+      <h3>學歷紀錄 ${index + 1}</h3>
+
+      <div class="field">
+        <label>學校名稱</label>
+        <input data-record-type="education"
+          data-record-index="${index}" data-record-field="school"
+          value="${escapeHTML(item.school)}" placeholder="例如：國立○○大學">
+      </div>
+
+      <div class="field">
+        <label>科系</label>
+        <input data-record-type="education"
+          data-record-index="${index}" data-record-field="department"
+          value="${escapeHTML(item.department)}" placeholder="例如：企業管理學系">
+      </div>
+
+      <div class="row-fields">
+        <div class="field">
+          <label>學位／學歷</label>
+          <input data-record-type="education"
+            data-record-index="${index}" data-record-field="degree"
+            value="${escapeHTML(item.degree)}" placeholder="例如：學士">
+        </div>
+        <div class="field">
+          <label>就讀期間</label>
+          <input data-record-type="education"
+            data-record-index="${index}" data-record-field="period"
+            value="${escapeHTML(item.period)}" placeholder="例如：2022－2026">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>補充說明</label>
+        <textarea data-record-type="education"
+          data-record-index="${index}" data-record-field="description"
+          placeholder="可填寫校內活動、獎項或學習成果">${escapeHTML(item.description)}</textarea>
+      </div>
+
+      <div class="record-actions">
+        <button type="button" class="btn-delete"
+          data-delete-type="education" data-delete-index="${index}">
+          刪除這筆學歷
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderExperienceEntries() {
+  if (data.experienceEntries.length === 0) {
+    return `<p class="hint">目前尚未新增工作經歷，沒有工作經驗也可以直接跳過。</p>`;
+  }
+
+  return data.experienceEntries.map((item, index) => `
+    <div class="record-card">
+      <h3>工作經歷 ${index + 1}</h3>
+
+      <div class="field">
+        <label>公司／機構名稱</label>
+        <input data-record-type="experience"
+          data-record-index="${index}" data-record-field="company"
+          value="${escapeHTML(item.company)}" placeholder="例如：○○科技股份有限公司">
+      </div>
+
+      <div class="field">
+        <label>職稱</label>
+        <input data-record-type="experience"
+          data-record-index="${index}" data-record-field="title"
+          value="${escapeHTML(item.title)}" placeholder="例如：行銷助理">
+      </div>
+
+      <div class="field">
+        <label>工作期間</label>
+        <input data-record-type="experience"
+          data-record-index="${index}" data-record-field="period"
+          value="${escapeHTML(item.period)}" placeholder="例如：2025年7月－2026年6月">
+      </div>
+
+      <div class="field">
+        <label>工作內容與成果</label>
+        <textarea data-record-type="experience"
+          data-record-index="${index}" data-record-field="description"
+          placeholder="請描述負責的工作、專案及具體成果">${escapeHTML(item.description)}</textarea>
+      </div>
+
+      <div class="record-actions">
+        <button type="button" class="btn-delete"
+          data-delete-type="experience" data-delete-index="${index}">
+          刪除這筆經歷
+        </button>
+      </div>
+    </div>
+  `).join("");
 }
 
 function renderForm() {
   let html = "";
 
-  if(currentStep===0) {
-    html=`
+  if (currentStep === 0) {
+    html = `
       <h2>選擇履歷模板</h2>
       <p class="description">選擇你喜歡的履歷呈現風格，之後仍可修改。</p>
       <div class="template-list">
-        <button type="button" class="template ${data.template==="modern"?"selected":""}" data-template="modern">
+        <button type="button" class="template ${data.template === "modern" ? "selected" : ""}" data-template="modern">
           <strong>✦ 現代簡約</strong>
           <p>清楚、活潑，適合一般求職者。</p>
         </button>
-        <button type="button" class="template ${data.template==="classic"?"selected":""}" data-template="classic">
+        <button type="button" class="template ${data.template === "classic" ? "selected" : ""}" data-template="classic">
           <strong>▤ 專業經典</strong>
           <p>正式、穩重，適合商務職位。</p>
         </button>
       </div>`;
   }
 
-  if(currentStep===1) {
-    html=`
+  if (currentStep === 1) {
+    html = `
       <h2>個人基本資料</h2>
       <p class="description">填寫讓雇主認識你的基本資訊。</p>
-      ${field("姓名 *","name","請輸入姓名")}
+      ${field("姓名 *", "name", "請輸入姓名")}
       <div class="row-fields">
-        ${field("電子郵件","email","example@email.com","email")}
-        ${field("聯絡電話","phone","請輸入電話","tel")}
+        ${field("電子郵件", "email", "example@email.com", "email")}
+        ${field("聯絡電話", "phone", "請輸入電話", "tel")}
       </div>
-      ${field("居住地","location","例如：台中市")}
-      ${field("應徵職位","job","例如：行銷企劃專員")}`;
+      ${field("居住地", "location", "例如：台中市")}
+      ${field("應徵職位", "job", "例如：行銷企劃專員")}`;
   }
 
-  if(currentStep===2) {
-    html=`
+  if (currentStep === 2) {
+    html = `
       <h2>學歷背景</h2>
-      <p class="description">可以填寫一筆或多筆學歷，建議由最近的學歷開始。</p>
-      ${area("學歷資料","education","例如：\n2022－2026　XX大學　企業管理學系　學士\n2019－2022　XX高中","每一筆學歷可分行輸入。")}`;
+      <p class="description">每筆學歷分開管理，建議由最近的學歷開始。</p>
+      ${renderEducationEntries()}
+      <button type="button" class="btn-add" data-add-type="education">
+        ＋ 新增一筆學歷
+      </button>`;
   }
 
-  if(currentStep===3) {
-    html=`
+  if (currentStep === 3) {
+    html = `
       <h2>工作與實習經歷</h2>
-      <p class="description">描述你的工作內容、職責與具體成果。沒有工作經驗也可以留白。</p>
-      ${area("工作經歷","experience","例如：\n2025－2026　XX公司　行銷助理\n負責社群內容規劃及活動執行。")}`;
+      <p class="description">可以新增多筆工作或實習經歷，沒有工作經驗也可以留白。</p>
+      ${renderExperienceEntries()}
+      <button type="button" class="btn-add" data-add-type="experience">
+        ＋ 新增一筆工作經歷
+      </button>`;
   }
 
-  if(currentStep===4) {
-    html=`
+  if (currentStep === 4) {
+    html = `
       <h2>專業技能</h2>
       <p class="description">整理你的專業能力、工具使用能力及語言能力。</p>
-      ${area("技能清單","skills","例如：\nMicrosoft Office\nExcel 資料分析\nCanva 設計\n英文：中等程度")}`;
+      ${area("技能清單", "skills", "例如：\nMicrosoft Office\nExcel 資料分析\nCanva 設計\n英文：中等程度")}`;
   }
 
-  if(currentStep===5) {
-    html=`
+  if (currentStep === 5) {
+    html = `
       <h2>自我介紹與作品</h2>
       <p class="description">讓雇主了解你的個人特質、職涯目標及代表作品。</p>
-      ${area("自我介紹","introduction","請簡單介紹你的個性、優勢、工作態度與職涯目標。")}
-      ${area("專案與作品集","projects","例如：\n校園行銷企劃專案\n負責市場調查、企劃撰寫及簡報製作。")}`;
+      ${area("自我介紹", "introduction", "請簡單介紹你的個性、優勢、工作態度與職涯目標。")}
+      ${area("專案與作品集", "projects", "例如：\n校園行銷企劃專案\n負責市場調查、企劃撰寫及簡報製作。")}`;
   }
 
-  if(currentStep===6) {
-    html=`
+  if (currentStep === 6) {
+    html = `
       <h2>確認履歷內容</h2>
-      <p class="description">請檢查右側或下方的履歷預覽，確認資料無誤後即可下載 PDF。</p>
+      <p class="description">請檢查履歷預覽，確認資料無誤後即可下載 PDF。</p>
       <div class="notice">小提醒：姓名為必填資料。建議也檢查聯絡方式及經歷是否正確。</div>
       <div class="field">
         <label>履歷完成狀態</label>
@@ -346,20 +520,79 @@ function renderForm() {
       </div>`;
   }
 
-  formArea.innerHTML=html;
+  formArea.innerHTML = html;
 
-  formArea.querySelectorAll("[data-field]").forEach(input=>{
-    input.addEventListener("input",()=>{
-      data[input.dataset.field]=input.value;
+  formArea.querySelectorAll("[data-field]").forEach(input => {
+    input.addEventListener("input", () => {
+      data[input.dataset.field] = input.value;
       saveData();
       renderPreview();
-      updateCompletion();
     });
   });
 
-  formArea.querySelectorAll("[data-template]").forEach(button=>{
-    button.addEventListener("click",()=>{
-      data.template=button.dataset.template;
+  formArea.querySelectorAll("[data-record-field]").forEach(input => {
+    input.addEventListener("input", () => {
+      const type = input.dataset.recordType;
+      const index = Number(input.dataset.recordIndex);
+      const key = input.dataset.recordField;
+
+      const list = type === "education"
+        ? data.educationEntries
+        : data.experienceEntries;
+
+      if (list[index]) {
+        list[index][key] = input.value;
+        saveData();
+        renderPreview();
+      }
+    });
+  });
+
+  formArea.querySelectorAll("[data-add-type]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (button.dataset.addType === "education") {
+        data.educationEntries.push({
+          school: "",
+          department: "",
+          degree: "",
+          period: "",
+          description: ""
+        });
+      } else {
+        data.experienceEntries.push({
+          company: "",
+          title: "",
+          period: "",
+          description: ""
+        });
+      }
+
+      saveData();
+      render();
+    });
+  });
+
+  formArea.querySelectorAll("[data-delete-type]").forEach(button => {
+    button.addEventListener("click", () => {
+      const type = button.dataset.deleteType;
+      const index = Number(button.dataset.deleteIndex);
+
+      if (!confirm("確定要刪除這筆資料嗎？")) return;
+
+      if (type === "education") {
+        data.educationEntries.splice(index, 1);
+      } else {
+        data.experienceEntries.splice(index, 1);
+      }
+
+      saveData();
+      render();
+    });
+  });
+
+  formArea.querySelectorAll("[data-template]").forEach(button => {
+    button.addEventListener("click", () => {
+      data.template = button.dataset.template;
       saveData();
       renderForm();
       renderPreview();
@@ -368,104 +601,172 @@ function renderForm() {
 }
 
 function renderPreview() {
-  const titleColor=data.template==="classic"?"#343b50":"#6558e8";
-  const sections=[
-    ["學歷背景",data.education],
-    ["工作經歷",data.experience],
-    ["專業技能",data.skills],
-    ["自我介紹",data.introduction],
-    ["專案與作品",data.projects]
+  const titleColor = data.template === "classic"
+    ? "#343b50"
+    : "#6558e8";
+
+  const educationHTML = data.educationEntries
+    .map(item => {
+      const heading = [
+        item.school,
+        item.department,
+        item.degree
+      ].filter(Boolean).map(escapeHTML).join("｜");
+
+      const details = [
+        item.period,
+        item.description
+      ].filter(Boolean).map(escapeHTML);
+
+      return `
+        <div>
+          ${heading ? `<strong>${heading}</strong>` : ""}
+          ${details.map(value => `<p>${value}</p>`).join("")}
+        </div>`;
+    }).join("");
+
+  const experienceHTML = data.experienceEntries
+    .map(item => {
+      const heading = [
+        item.company,
+        item.title
+      ].filter(Boolean).map(escapeHTML).join("｜");
+
+      return `
+        <div>
+          ${heading ? `<strong>${heading}</strong>` : ""}
+          ${item.period ? `<p>${escapeHTML(item.period)}</p>` : ""}
+          ${item.description ? `<p>${escapeHTML(item.description)}</p>` : ""}
+        </div>`;
+    }).join("");
+
+  const sections = [
+    {title: "學歷背景", value: educationHTML, isHTML: true},
+    {title: "工作經歷", value: experienceHTML, isHTML: true},
+    {title: "專業技能", value: data.skills, isHTML: false},
+    {title: "自我介紹", value: data.introduction, isHTML: false},
+    {title: "專案與作品", value: data.projects, isHTML: false}
   ];
 
-  const content=sections.filter(section=>section[1].trim())
-    .map(section=>`
-      <h3>${section[0]}</h3>
-      <p>${escapeHTML(section[1])}</p>
+  const content = sections
+    .filter(section => String(section.value || "").trim())
+    .map(section => `
+      <h3>${section.title}</h3>
+      ${section.isHTML
+        ? section.value
+        : `<p>${escapeHTML(section.value)}</p>`}
     `).join("");
 
-  document.getElementById("resumePreview").innerHTML=`
-    <div style="--preview-color:${titleColor}">
-      <h1 style="color:${titleColor}">${escapeHTML(data.name||"你的姓名")}</h1>
+  document.getElementById("resumePreview").innerHTML = `
+    <div>
+      <h1 style="color:${titleColor}">${escapeHTML(data.name || "你的姓名")}</h1>
       <p class="resume-meta">
         ${escapeHTML(data.job)}
-        ${data.location?" · "+escapeHTML(data.location):""}
+        ${data.location ? " · " + escapeHTML(data.location) : ""}
       </p>
       <p class="resume-meta">
         ${escapeHTML(data.email)}
-        ${data.phone?" · "+escapeHTML(data.phone):""}
+        ${data.phone ? " · " + escapeHTML(data.phone) : ""}
       </p>
-      ${content||"<p>你的履歷內容將會顯示在這裡。</p>"}
+      ${content || "<p>你的履歷內容將會顯示在這裡。</p>"}
     </div>`;
+
   updateCompletion();
 }
 
 function updateCompletion() {
-  const completion=document.getElementById("completionText");
-  if(completion) {
-    completion.textContent=data.name.trim()
-      ?"✓ 已填寫姓名，可以準備檢查及匯出。"
-      :"尚未填寫姓名，請返回個人基本資料完成必填欄位。";
+  const completion = document.getElementById("completionText");
+
+  if (completion) {
+    completion.textContent = data.name.trim()
+      ? "✓ 已填寫姓名，可以準備檢查及匯出。"
+      : "尚未填寫姓名，請返回個人基本資料完成必填欄位。";
   }
 }
 
 function render() {
   renderNav();
   renderForm();
-  progressBar.style.width=((currentStep+1)/steps.length*100)+"%";
-  document.getElementById("prevBtn").disabled=currentStep===0;
-  document.getElementById("nextBtn").textContent=
-    currentStep===steps.length-1?"完成":"下一步";
+
+  progressBar.style.width =
+    ((currentStep + 1) / steps.length * 100) + "%";
+
+  document.getElementById("prevBtn").disabled = currentStep === 0;
+  document.getElementById("nextBtn").textContent =
+    currentStep === steps.length - 1 ? "完成" : "下一步";
+
   renderPreview();
 }
 
-document.getElementById("prevBtn").addEventListener("click",()=>{
-  if(currentStep>0){currentStep--;render();}
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (currentStep > 0) {
+    currentStep--;
+    render();
+  }
 });
 
-document.getElementById("nextBtn").addEventListener("click",()=>{
-  if(currentStep===1) {
-    if(!data.name.trim()) {
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (currentStep === 1) {
+    if (!data.name.trim()) {
       alert("請先填寫姓名，再繼續下一步。");
       document.getElementById("name").focus();
       return;
     }
-    if(data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+
+    if (data.email &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
       alert("電子郵件格式不正確，請檢查後再繼續。");
       document.getElementById("email").focus();
       return;
     }
   }
 
-  if(currentStep<steps.length-1) {
+  if (currentStep < steps.length - 1) {
     currentStep++;
     render();
   } else {
-    document.getElementById("previewSection").scrollIntoView({behavior:"smooth"});
+    document.getElementById("previewSection")
+      .scrollIntoView({behavior: "smooth"});
     alert("履歷已完成，請確認預覽內容，再選擇列印／另存 PDF。");
   }
 });
 
-document.getElementById("printBtn").addEventListener("click",()=>{
-  if(!data.name.trim()) {
+document.getElementById("printBtn").addEventListener("click", () => {
+  if (!data.name.trim()) {
     alert("請先填寫姓名，再匯出履歷。");
-    currentStep=1;
+    currentStep = 1;
     render();
     return;
   }
+
   window.print();
 });
 
-document.getElementById("clearBtn").addEventListener("click",()=>{
-  if(!confirm("確定要清除這台裝置目前儲存的履歷資料嗎？此操作無法復原。"))return;
-  data={...defaultData};
-  try {localStorage.removeItem(STORAGE_KEY);}
-  catch(e){alert("無法清除瀏覽器資料，請檢查瀏覽器設定。");}
-  currentStep=0;
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (!confirm("確定要清除這台裝置目前儲存的履歷資料嗎？此操作無法復原。")) {
+    return;
+  }
+
+  data = {
+    ...defaultData,
+    educationEntries: [],
+    experienceEntries: []
+  };
+
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch(e) {
+    alert("無法清除瀏覽器資料，請檢查瀏覽器設定。");
+    return;
+  }
+
+  currentStep = 0;
   render();
   alert("本機履歷資料已清除。");
 });
 
 render();
 </script>
+
 </body>
 </html>
