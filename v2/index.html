@@ -1,1 +1,472 @@
-<!-- ResumeGo 2.0 -->
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ResumeGo 2.0 免費線上履歷製作工具，簡單步驟打造專業履歷。">
+<title>ResumeGo 2.0｜打造你的專業履歷</title>
+<style>
+:root {
+  --primary:#6558e8;
+  --secondary:#f1efff;
+  --ink:#25243a;
+  --muted:#77758a;
+  --border:#e9e7f1;
+  --bg:#f7f7fc;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Arial,"Noto Sans TC",sans-serif;
+}
+header{
+  background:white;border-bottom:1px solid var(--border);
+  padding:17px 6%;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;
+}
+.logo{font-size:23px;font-weight:800;color:var(--primary)}
+.logo span{color:#f09a63}
+header small{color:var(--muted)}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{font-size:32px;margin:0 0 10px}
+.hero p{color:var(--muted);line-height:1.7}
+.layout{
+  display:grid;grid-template-columns:230px minmax(0,1fr);
+  gap:22px;align-items:start;
+}
+.panel,.steps,.preview{
+  background:white;border:1px solid var(--border);
+  border-radius:17px;padding:23px;
+}
+.steps{position:sticky;top:15px}
+.step{
+  width:100%;border:0;background:white;padding:12px 10px;
+  border-radius:9px;text-align:left;display:flex;gap:10px;
+  align-items:center;color:var(--muted);cursor:pointer;
+  margin-bottom:5px;font-size:14px;
+}
+.step.active{background:var(--secondary);color:var(--primary);font-weight:bold}
+.step.done .number{background:#25a477;color:white}
+.number{
+  width:27px;height:27px;border-radius:50%;
+  background:#f0eff6;display:grid;place-items:center;
+  flex-shrink:0;
+}
+.progress{height:6px;background:#eee;border-radius:10px;margin:12px 0 20px}
+.progress div{height:100%;background:var(--primary);border-radius:10px;width:14.28%;transition:.2s}
+h2{font-size:22px;margin:0 0 8px}
+.description{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:23px}
+.field{margin-bottom:17px}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:7px}
+input,textarea,select{
+  width:100%;padding:12px 13px;border:1px solid var(--border);
+  border-radius:9px;font:inherit;font-size:14px;background:white;
+  color:var(--ink);outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--primary)}
+textarea{min-height:105px;resize:vertical;line-height:1.7}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.template-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.template{
+  border:2px solid var(--border);padding:18px;border-radius:12px;
+  cursor:pointer;background:white;text-align:left;
+}
+.template.selected{border-color:var(--primary);background:var(--secondary)}
+.template strong{display:block;margin-bottom:8px}
+.template p{font-size:12px;color:var(--muted);margin:0}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
+button{font:inherit}
+.btn{
+  border:0;border-radius:9px;padding:12px 20px;
+  cursor:pointer;font-weight:650;
+}
+.btn-primary{background:var(--primary);color:white}
+.btn-light{background:#f0eff6;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.status{font-size:12px;color:#27865e;margin-top:13px}
+.preview{margin-top:22px}
+.preview h2{margin-bottom:18px}
+.resume-paper{
+  max-width:750px;margin:auto;background:white;border:1px solid var(--border);
+  padding:38px;min-height:400px;line-height:1.7;
+}
+.resume-paper h1{color:var(--primary);font-size:29px;margin:0}
+.resume-paper h3{
+  border-bottom:2px solid var(--primary);padding-bottom:5px;
+  margin:24px 0 8px;font-size:16px;
+}
+.resume-paper p{white-space:pre-wrap;overflow-wrap:anywhere}
+.resume-meta{color:var(--muted);font-size:13px}
+.notice{
+  background:#f6f4ff;padding:13px;border-radius:9px;
+  color:#5c548b;font-size:13px;line-height:1.7;margin-top:17px;
+}
+footer{text-align:center;padding:28px 15px;color:var(--muted);font-size:12px}
+footer a{color:var(--primary);margin:0 8px}
+.hidden{display:none!important}
+@media(max-width:720px){
+  main{margin:22px auto}
+  .layout{grid-template-columns:1fr}
+  .steps{position:static;padding:12px;display:flex;overflow-x:auto;gap:5px}
+  .step{min-width:115px;width:auto;margin:0}
+  .step .label-text{white-space:nowrap}
+  .row-fields{grid-template-columns:1fr}
+  .hero h1{font-size:25px}
+  .panel{padding:18px}
+  .resume-paper{padding:22px}
+}
+@media print{
+  body{background:white}
+  header,.hero,.steps,.panel,.preview>h2,.preview>.actions,footer{display:none!important}
+  main{margin:0;padding:0}
+  .layout{display:block}
+  .preview{border:0;padding:0;margin:0}
+  .resume-paper{border:0;padding:15mm;max-width:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Resume<span>Go</span> 2.0</div>
+  <small>免費線上履歷製作工具</small>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>打造你的專業履歷</h1>
+    <p>透過七個簡單步驟，整理你的經歷與專長，製作專屬履歷。</p>
+  </section>
+
+  <div class="layout">
+    <nav class="steps" aria-label="履歷製作步驟" id="stepNav"></nav>
+
+    <section class="panel">
+      <div class="progress"><div id="progressBar"></div></div>
+      <div id="formArea"></div>
+      <div class="actions">
+        <button class="btn btn-light" id="prevBtn" type="button">上一步</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">下一步</button>
+      </div>
+      <div class="status" id="saveStatus" aria-live="polite">資料會自動儲存在目前瀏覽器。</div>
+      <div class="notice">
+        資料儲存說明：本版本使用瀏覽器本機儲存，不會自動同步到其他裝置。
+        請勿在共用電腦輸入高度敏感的個人資料。清除瀏覽器資料可能導致履歷遺失。
+      </div>
+    </section>
+  </div>
+
+  <section class="preview" id="previewSection">
+    <h2>履歷即時預覽</h2>
+    <div class="resume-paper" id="resumePreview"></div>
+    <div class="actions">
+      <button class="btn btn-light" type="button" id="clearBtn">清除本機履歷</button>
+      <button class="btn btn-primary" type="button" id="printBtn">列印／另存 PDF</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  ResumeGo 2.0 · 免費履歷製作工具
+  <p>請妥善保管個人履歷資料。</p>
+  <a href="#privacy">資料儲存說明</a>
+  <a href="#help">使用說明</a>
+  <p id="privacy">履歷資料僅儲存在目前瀏覽器的本機儲存空間。</p>
+  <p id="help">依照步驟填寫資料，完成後可使用列印功能另存為 PDF。</p>
+</footer>
+
+<script>
+const STORAGE_KEY = "resumego_v2_resume";
+
+const steps = [
+  "選擇履歷模板",
+  "個人基本資料",
+  "學歷背景",
+  "工作經歷",
+  "專業技能",
+  "自我介紹與作品",
+  "履歷預覽"
+];
+
+const defaultData = {
+  template:"modern",
+  name:"",
+  email:"",
+  phone:"",
+  location:"",
+  job:"",
+  education:"",
+  experience:"",
+  skills:"",
+  introduction:"",
+  projects:""
+};
+
+let data = {...defaultData};
+let currentStep = 0;
+
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if(saved) data = {...defaultData,...JSON.parse(saved)};
+} catch(e) {
+  console.warn("無法讀取本機履歷資料",e);
+}
+
+const formArea = document.getElementById("formArea");
+const stepNav = document.getElementById("stepNav");
+const progressBar = document.getElementById("progressBar");
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    document.getElementById("saveStatus").textContent =
+      "✓ 已自動儲存於目前瀏覽器";
+  } catch(e) {
+    document.getElementById("saveStatus").textContent =
+      "儲存失敗，請檢查瀏覽器儲存空間或設定。";
+  }
+}
+
+function renderNav() {
+  stepNav.innerHTML = steps.map((name,index)=>`
+    <button type="button"
+      class="step ${index===currentStep?"active":""} ${index<currentStep?"done":""}"
+      data-step="${index}">
+      <span class="number">${index<currentStep?"✓":index+1}</span>
+      <span class="label-text">${name}</span>
+    </button>
+  `).join("");
+
+  stepNav.querySelectorAll("[data-step]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      currentStep=Number(button.dataset.step);
+      render();
+    });
+  });
+}
+
+function field(label,key,placeholder="",type="text",hint="") {
+  return `
+    <div class="field">
+      <label for="${key}">${label}</label>
+      <input id="${key}" data-field="${key}" type="${type}"
+        value="${escapeHTML(data[key])}"
+        placeholder="${escapeHTML(placeholder)}">
+      ${hint?`<div class="hint">${hint}</div>`:""}
+    </div>`;
+}
+
+function area(label,key,placeholder,hint="") {
+  return `
+    <div class="field">
+      <label for="${key}">${label}</label>
+      <textarea id="${key}" data-field="${key}"
+        placeholder="${escapeHTML(placeholder)}">${escapeHTML(data[key])}</textarea>
+      ${hint?`<div class="hint">${hint}</div>`:""}
+    </div>`;
+}
+
+function renderForm() {
+  let html = "";
+
+  if(currentStep===0) {
+    html=`
+      <h2>選擇履歷模板</h2>
+      <p class="description">選擇你喜歡的履歷呈現風格，之後仍可修改。</p>
+      <div class="template-list">
+        <button type="button" class="template ${data.template==="modern"?"selected":""}" data-template="modern">
+          <strong>✦ 現代簡約</strong>
+          <p>清楚、活潑，適合一般求職者。</p>
+        </button>
+        <button type="button" class="template ${data.template==="classic"?"selected":""}" data-template="classic">
+          <strong>▤ 專業經典</strong>
+          <p>正式、穩重，適合商務職位。</p>
+        </button>
+      </div>`;
+  }
+
+  if(currentStep===1) {
+    html=`
+      <h2>個人基本資料</h2>
+      <p class="description">填寫讓雇主認識你的基本資訊。</p>
+      ${field("姓名 *","name","請輸入姓名")}
+      <div class="row-fields">
+        ${field("電子郵件","email","example@email.com","email")}
+        ${field("聯絡電話","phone","請輸入電話","tel")}
+      </div>
+      ${field("居住地","location","例如：台中市")}
+      ${field("應徵職位","job","例如：行銷企劃專員")}`;
+  }
+
+  if(currentStep===2) {
+    html=`
+      <h2>學歷背景</h2>
+      <p class="description">可以填寫一筆或多筆學歷，建議由最近的學歷開始。</p>
+      ${area("學歷資料","education","例如：\n2022－2026　XX大學　企業管理學系　學士\n2019－2022　XX高中","每一筆學歷可分行輸入。")}`;
+  }
+
+  if(currentStep===3) {
+    html=`
+      <h2>工作與實習經歷</h2>
+      <p class="description">描述你的工作內容、職責與具體成果。沒有工作經驗也可以留白。</p>
+      ${area("工作經歷","experience","例如：\n2025－2026　XX公司　行銷助理\n負責社群內容規劃及活動執行。")}`;
+  }
+
+  if(currentStep===4) {
+    html=`
+      <h2>專業技能</h2>
+      <p class="description">整理你的專業能力、工具使用能力及語言能力。</p>
+      ${area("技能清單","skills","例如：\nMicrosoft Office\nExcel 資料分析\nCanva 設計\n英文：中等程度")}`;
+  }
+
+  if(currentStep===5) {
+    html=`
+      <h2>自我介紹與作品</h2>
+      <p class="description">讓雇主了解你的個人特質、職涯目標及代表作品。</p>
+      ${area("自我介紹","introduction","請簡單介紹你的個性、優勢、工作態度與職涯目標。")}
+      ${area("專案與作品集","projects","例如：\n校園行銷企劃專案\n負責市場調查、企劃撰寫及簡報製作。")}`;
+  }
+
+  if(currentStep===6) {
+    html=`
+      <h2>確認履歷內容</h2>
+      <p class="description">請檢查右側或下方的履歷預覽，確認資料無誤後即可下載 PDF。</p>
+      <div class="notice">小提醒：姓名為必填資料。建議也檢查聯絡方式及經歷是否正確。</div>
+      <div class="field">
+        <label>履歷完成狀態</label>
+        <p id="completionText">正在檢查資料……</p>
+      </div>`;
+  }
+
+  formArea.innerHTML=html;
+
+  formArea.querySelectorAll("[data-field]").forEach(input=>{
+    input.addEventListener("input",()=>{
+      data[input.dataset.field]=input.value;
+      saveData();
+      renderPreview();
+      updateCompletion();
+    });
+  });
+
+  formArea.querySelectorAll("[data-template]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      data.template=button.dataset.template;
+      saveData();
+      renderForm();
+      renderPreview();
+    });
+  });
+}
+
+function renderPreview() {
+  const titleColor=data.template==="classic"?"#343b50":"#6558e8";
+  const sections=[
+    ["學歷背景",data.education],
+    ["工作經歷",data.experience],
+    ["專業技能",data.skills],
+    ["自我介紹",data.introduction],
+    ["專案與作品",data.projects]
+  ];
+
+  const content=sections.filter(section=>section[1].trim())
+    .map(section=>`
+      <h3>${section[0]}</h3>
+      <p>${escapeHTML(section[1])}</p>
+    `).join("");
+
+  document.getElementById("resumePreview").innerHTML=`
+    <div style="--preview-color:${titleColor}">
+      <h1 style="color:${titleColor}">${escapeHTML(data.name||"你的姓名")}</h1>
+      <p class="resume-meta">
+        ${escapeHTML(data.job)}
+        ${data.location?" · "+escapeHTML(data.location):""}
+      </p>
+      <p class="resume-meta">
+        ${escapeHTML(data.email)}
+        ${data.phone?" · "+escapeHTML(data.phone):""}
+      </p>
+      ${content||"<p>你的履歷內容將會顯示在這裡。</p>"}
+    </div>`;
+  updateCompletion();
+}
+
+function updateCompletion() {
+  const completion=document.getElementById("completionText");
+  if(completion) {
+    completion.textContent=data.name.trim()
+      ?"✓ 已填寫姓名，可以準備檢查及匯出。"
+      :"尚未填寫姓名，請返回個人基本資料完成必填欄位。";
+  }
+}
+
+function render() {
+  renderNav();
+  renderForm();
+  progressBar.style.width=((currentStep+1)/steps.length*100)+"%";
+  document.getElementById("prevBtn").disabled=currentStep===0;
+  document.getElementById("nextBtn").textContent=
+    currentStep===steps.length-1?"完成":"下一步";
+  renderPreview();
+}
+
+document.getElementById("prevBtn").addEventListener("click",()=>{
+  if(currentStep>0){currentStep--;render();}
+});
+
+document.getElementById("nextBtn").addEventListener("click",()=>{
+  if(currentStep===1) {
+    if(!data.name.trim()) {
+      alert("請先填寫姓名，再繼續下一步。");
+      document.getElementById("name").focus();
+      return;
+    }
+    if(data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      alert("電子郵件格式不正確，請檢查後再繼續。");
+      document.getElementById("email").focus();
+      return;
+    }
+  }
+
+  if(currentStep<steps.length-1) {
+    currentStep++;
+    render();
+  } else {
+    document.getElementById("previewSection").scrollIntoView({behavior:"smooth"});
+    alert("履歷已完成，請確認預覽內容，再選擇列印／另存 PDF。");
+  }
+});
+
+document.getElementById("printBtn").addEventListener("click",()=>{
+  if(!data.name.trim()) {
+    alert("請先填寫姓名，再匯出履歷。");
+    currentStep=1;
+    render();
+    return;
+  }
+  window.print();
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+  if(!confirm("確定要清除這台裝置目前儲存的履歷資料嗎？此操作無法復原。"))return;
+  data={...defaultData};
+  try {localStorage.removeItem(STORAGE_KEY);}
+  catch(e){alert("無法清除瀏覽器資料，請檢查瀏覽器設定。");}
+  currentStep=0;
+  render();
+  alert("本機履歷資料已清除。");
+});
+
+render();
+</script>
+</body>
+</html>
