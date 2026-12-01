@@ -1,103 +1,532 @@
-<!doctype html>
-<html lang="zh-Hant">
+
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ResumeGo｜免費線上履歷製作工具・履歷模板與 PDF 匯出</title>
-<meta name="description" content="使用 ResumeGo 免費線上履歷製作工具，填寫個人資料、選擇彩色履歷模板，即時預覽並列印或另存 PDF。簡單三步，打造清楚專業的求職履歷。">
-<meta name="robots" content="index,follow">
-<meta name="googlebot" content="index,follow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ResumeGo｜免費線上履歷製作工具">
-<meta property="og:description" content="挑選履歷模板、即時預覽，輕鬆完成你的求職履歷。">
-<meta property="og:locale" content="zh_TW">
-<meta name="theme-color" content="#7257e8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ResumeGo","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"zh-TW","description":"免費線上履歷製作工具，可填寫履歷資料、切換模板、即時預覽及列印或另存 PDF。","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}
-</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ResumeGo 免費線上履歷製作工具，輕鬆建立專業履歷並下載 PDF。">
+<meta name="theme-color" content="#7558dc">
+<title>ResumeGo｜免費線上履歷製作工具</title>
 <style>
-:root{--ink:#29254b;--muted:#716d8d;--purple:#7257e8;--pink:#ff6fae;--yellow:#ffd66b;--mint:#75dfc2;--paper:#fff;--bg:#f7f5ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC",system-ui,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid #ece8ff}
-.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;font-weight:900;letter-spacing:-1px}.brand b{color:var(--purple)}.nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
-button,.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--purple);color:white;box-shadow:0 5px 14px #7257e833}button:hover,.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#f0edff;color:var(--purple);box-shadow:none}.hero{max-width:1180px;margin:35px auto 26px;padding:34px 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center}.eyebrow{display:inline-block;background:#fff0f6;color:#d83d83;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.13;letter-spacing:-2px;margin:15px 0}.hero h1 span{color:var(--purple)}.hero p{color:var(--muted);line-height:1.8;max-width:550px}.hero-art{background:linear-gradient(135deg,#e8e1ff,#ffe5f0);border-radius:32px;padding:25px;min-height:270px;display:grid;place-items:center;position:relative;overflow:hidden}.mock{background:white;width:min(290px,90%);padding:22px;border-radius:18px;box-shadow:0 20px 50px #5341a333;transform:rotate(3deg)}.mock .line{height:8px;border-radius:8px;background:#e9e5fb;margin:11px 0}.mock .line.short{width:55%}.mock .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--yellow));float:right}
-.container{max-width:1180px;margin:0 auto;padding:0 22px 60px}.section-title{display:flex;justify-content:space-between;align-items:end;margin:30px 0 16px}.section-title h2{margin:0;font-size:25px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:white;padding:20px;border:1px solid #eeeaff;border-radius:19px}.feature .emoji{font-size:26px}.feature h3{margin:9px 0 5px}.feature p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
-.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.9fr);gap:18px;align-items:start}.panel{background:white;border:1px solid #eeeaff;border-radius:20px;padding:21px;box-shadow:0 8px 25px #44338a0a}.panel h3{margin:0 0 15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#615c80}.field input,.field textarea,.field select{border:1px solid #e6e1f5;border-radius:11px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;outline:none;width:100%}.field input:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7257e81c}.field textarea{min-height:82px;resize:vertical}.hint{font-size:11px;color:var(--muted);line-height:1.5}.templates{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.template{border:1px solid #e6e1f5;background:#fff;color:var(--ink);box-shadow:none;padding:9px 12px}.template.active{border-color:var(--purple);background:#f2efff;color:var(--purple)}.preview-wrap{position:sticky;top:83px}.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.resume{background:white;min-height:570px;padding:30px;box-shadow:0 8px 30px #44338a12;border:1px solid #eee;border-radius:12px;color:#24213c}.resume h1{font-size:28px;margin:0 0 5px}.resume .role{color:#7257e8;font-weight:700}.resume .contact{font-size:11px;color:#777;margin:10px 0 22px}.resume h4{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;border-bottom:2px solid #eee8ff;padding-bottom:7px;margin:20px 0 8px;color:#5b4cc1}.resume p{font-size:12px;line-height:1.7;white-space:pre-wrap;margin:4px 0}.resume .item{font-size:12px;margin:8px 0}.resume .item b{display:block}.resume.modern{border-top:9px solid var(--purple)}.resume.coral{border-top:9px solid #ff789e}.resume.coral h4{color:#d94c75;border-color:#ffe0e9}.resume.fresh{border-top:9px solid #28b99b}.resume.fresh h4{color:#168b76;border-color:#d9f5ee}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.price-card{background:white;border:1px solid #eeeaff;border-radius:20px;padding:22px}.price-card.featured{border:2px solid var(--purple);background:linear-gradient(150deg,#fff,#f5f1ff)}.price{font-size:32px;font-weight:900;margin:10px 0}.price-card ul{padding-left:19px;color:var(--muted);font-size:13px;line-height:2}.tag{font-size:11px;font-weight:800;background:#fff0f6;color:#d83d83;padding:5px 9px;border-radius:99px}
-footer{text-align:center;padding:28px;color:var(--muted);font-size:12px;border-top:1px solid #ece8ff}.notice{background:#fff8df;border:1px solid #ffe8a3;padding:12px 14px;border-radius:12px;color:#745a13;font-size:12px;line-height:1.6;margin:14px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#29254b;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:20;box-shadow:0 8px 25px #0002}.modal{display:none;position:fixed;inset:0;background:#211c3c88;z-index:30;place-items:center;padding:18px}.modal.show{display:grid}.dialog{background:white;border-radius:20px;padding:24px;max-width:420px;width:100%}.dialog h3{margin-top:0}.dialog p{color:var(--muted);font-size:13px;line-height:1.6}.dialog-actions{display:flex;gap:9px;margin-top:18px}
-@media(max-width:800px){.hero{grid-template-columns:1fr;margin-top:15px}.hero-art{min-height:210px}.builder{grid-template-columns:1fr}.preview-wrap{position:static}.features{grid-template-columns:1fr}.nav a{display:none}.pricing{grid-template-columns:1fr}}
-@media print{header,.hero,.features,.section-title,.builder>.panel,.preview-head,.actions,.pricing,footer,.notice{display:none!important}body{background:white}.container{padding:0;margin:0}.builder{display:block}.preview-wrap{position:static}.panel{border:0;padding:0;box-shadow:none}.resume{border:0!important;box-shadow:none;min-height:auto;padding:15mm}}
+:root {
+  --main:#7558dc;
+  --light:#f1edff;
+  --bg:#f7f7fb;
+  --ink:#25233a;
+  --muted:#77758a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:"Noto Sans TC",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:white;padding:17px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 2px 12px #25233a0b;
+}
+.logo{font-size:25px;font-weight:900;color:var(--main)}
+.logo span{color:#f2a65a}
+header small{color:var(--muted)}
+.container{max-width:1150px;margin:30px auto;padding:0 18px}
+.hero{margin-bottom:25px}
+.hero h1{font-size:29px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{
+  background:white;border-radius:18px;padding:24px;
+  box-shadow:0 5px 24px #29234b0b;
+  min-width:0;
+}
+.progress{
+  height:9px;background:#eeeaf6;border-radius:20px;
+  overflow:hidden;margin:13px 0 20px;
+}
+.progress-bar{
+  height:100%;width:16.67%;background:var(--main);
+  transition:.25s;
+}
+.steps{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  gap:7px;margin-bottom:25px;
+}
+.step{
+  border:0;background:#f1eff7;border-radius:9px;
+  padding:10px 3px;color:#777;font-size:12px;
+}
+.step.active{background:var(--main);color:white}
+.step.done{background:var(--light);color:var(--main)}
+h2{font-size:21px;margin:0 0 8px}
+.hint{font-size:13px;color:var(--muted);margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{
+  display:block;font-size:14px;font-weight:700;margin-bottom:7px
+}
+.field input,.field textarea,.field select{
+  width:100%;border:1px solid #e4e1ed;
+  border-radius:9px;padding:12px;background:#fff;
+  outline:none;color:var(--ink);
+}
+.field input:focus,.field textarea:focus{
+  border-color:var(--main);box-shadow:0 0 0 3px var(--light)
+}
+.field textarea{resize:vertical;min-height:95px;line-height:1.7}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.buttons{
+  display:flex;justify-content:space-between;
+  gap:10px;margin-top:25px
+}
+.btn{
+  border:0;border-radius:10px;padding:12px 21px;
+  font-weight:700;
+}
+.primary{background:var(--main);color:white}
+.secondary{background:#f0edf7;color:var(--ink)}
+.primary:hover{filter:brightness(.94)}
+.preview-title{display:flex;justify-content:space-between;align-items:center}
+.preview{
+  border:1px solid #eeeaf4;border-radius:12px;
+  padding:23px;margin-top:18px;min-height:440px;
+  background:white;overflow-wrap:anywhere;
+}
+.resume-head{
+  border-bottom:3px solid var(--main);
+  padding-bottom:18px;margin-bottom:20px
+}
+.resume-head h1{font-size:28px;margin:0 0 8px;color:var(--main)}
+.resume-head p{font-size:12px;color:#777;line-height:1.8;margin:0}
+.resume-section{margin:18px 0}
+.resume-section h3{
+  color:var(--main);font-size:15px;
+  border-bottom:1px solid #eee;padding-bottom:7px
+}
+.resume-section p{font-size:13px;line-height:1.8;white-space:pre-wrap}
+.theme-options{display:flex;gap:10px;margin:12px 0 20px}
+.theme{
+  width:30px;height:30px;border:3px solid white;
+  border-radius:50%;box-shadow:0 0 0 1px #ddd;
+}
+.theme.selected{box-shadow:0 0 0 2px var(--ink)}
+footer{text-align:center;color:#999;font-size:12px;padding:35px}
+.status{font-size:12px;color:#888}
+.hidden{display:none!important}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .container{margin-top:20px}
+}
+@media(max-width:430px){
+  .two{grid-template-columns:1fr}
+  .panel{padding:17px}
+  header{padding:14px 18px}
+  .hero h1{font-size:24px}
+}
+@media print{
+  body{background:white}
+  header,.hero,.form-panel,.preview-title,footer,
+  .theme-options,.no-print{display:none!important}
+  .container{margin:0;padding:0;max-width:none}
+  .layout{display:block}
+  .panel{padding:0;box-shadow:none;border:0}
+  .preview{border:0;padding:0;margin:0;min-height:0}
+  .resume-head h1{font-size:30px}
+  .resume-section{break-inside:avoid}
+  @page{size:A4;margin:17mm}
+}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">Resume<b>Go</b> ✦</div><nav><a href="#features">特色</a><a href="#builder">履歷製作</a><a href="#pricing">方案價格</a></nav><button onclick="document.querySelector('#builder').scrollIntoView({behavior:'smooth'})">開始製作</button></div></header>
-<section class="hero"><div><span class="eyebrow">✦ YOUR CAREER, YOUR STORY</span><h1>讓好履歷，<br><span>替你打開下一扇門。</span></h1><p>不用設計經驗，也不用從空白開始。填入你的經歷、挑選喜歡的版型，即時預覽並匯出履歷。</p><button onclick="document.querySelector('#builder').scrollIntoView({behavior:'smooth'})">免費製作履歷 →</button></div><div class="hero-art"><div class="mock"><div class="avatar"></div><div style="font-weight:900;font-size:19px">YOUR NAME</div><div style="color:#7257e8;font-size:11px">CREATIVE PROFESSIONAL</div><div class="line"></div><div class="line short"></div><div style="font-size:10px;color:#777;margin-top:18px">EXPERIENCE</div><div class="line"></div><div class="line"></div><div class="line short"></div></div></div></section>
-<div class="container">
-<section id="features"><div class="section-title"><div><h2>簡單三步，完成專業履歷</h2><p>把時間留給準備面試，排版交給 ResumeGo。</p></div></div><div class="features">
-<div class="feature"><div class="emoji">📝</div><h3>填寫資料</h3><p>輸入個人資訊、學歷、工作經驗與專長。</p></div>
-<div class="feature"><div class="emoji">🎨</div><h3>挑選版型</h3><p>切換不同風格，即時查看履歷呈現效果。</p></div>
-<div class="feature"><div class="emoji">📄</div><h3>匯出 PDF</h3><p>預覽完成後即可列印或另存為 PDF。</p></div></div></section>
-<section id="builder"><div class="section-title"><div><h2>履歷製作工作區</h2><p>資料只保存在目前瀏覽器，不會上傳至伺服器。</p></div><span class="tag">LIVE PREVIEW</span></div>
-<div class="builder"><div class="panel"><h3>① 填寫你的資料</h3>
-<div class="formgrid">
-<div class="field"><label for="name">姓名</label><input id="name" placeholder="例如：陳小明" value="陳小明"></div>
-<div class="field"><label for="role">應徵職稱</label><input id="role" placeholder="例如：行銷企劃" value="行銷企劃"></div>
-<div class="field"><label for="email">電子郵件</label><input id="email" type="email" placeholder="name@email.com" value="hello@example.com"></div>
-<div class="field"><label for="phone">聯絡電話</label><input id="phone" placeholder="09xx-xxx-xxx" value="0912-345-678"></div>
-<div class="field full"><label for="location">所在地／個人網站</label><input id="location" placeholder="例如：台灣・台中｜portfolio.com" value="台灣・台中"></div>
-<div class="field full"><label for="summary">個人簡介</label><textarea id="summary" placeholder="用 2～3 句話介紹你的專長與職涯方向。">具備內容企劃與社群經營熱忱，擅長整理資訊、溝通協作及以數據優化內容。</textarea></div>
-<div class="field full"><label for="education">學歷</label><textarea id="education" placeholder="學校／科系／就讀期間">○○大學｜企業管理學系｜2022–2026</textarea></div>
-<div class="field full"><label for="experience">工作／專案經驗</label><textarea id="experience" placeholder="職稱或專案名稱、期間、負責內容與成果">校園社群企劃｜2024–2025\n規劃每月社群主題與貼文內容，協助提升貼文互動率。</textarea></div>
-<div class="field full"><label for="skills">技能（以逗號分隔）</label><input id="skills" value="Canva, 社群企劃, Excel, 文案撰寫" placeholder="例如：Excel, Canva, 專案管理"></div>
-</div>
-<div class="hint">小提醒：請勿填入身分證字號、銀行資料或其他不必要的敏感個資。</div>
-<h3 style="margin-top:23px">② 選擇履歷風格</h3><div class="templates"><button class="template active" data-theme="modern">💜 活力紫</button><button class="template" data-theme="coral">🩷 甜美珊瑚</button><button class="template" data-theme="fresh">💚 清新薄荷</button></div>
-<div class="actions"><button class="secondary" id="saveBtn">儲存資料</button><button class="secondary" id="clearBtn">清空表單</button></div>
-<div class="notice">目前為可操作的課堂 MVP：履歷資料可在本機儲存、即時預覽及匯出 PDF。付費按鈕使用示範解鎖，不會真的扣款。</div>
-</div>
-<div class="panel preview-wrap"><div class="preview-head"><h3 style="margin:0">③ 即時預覽</h3><span class="tag">PREVIEW</span></div>
-<div id="resume" class="resume modern"><h1 id="p-name">陳小明</h1><div class="role" id="p-role">行銷企劃</div><div class="contact" id="p-contact">hello@example.com　｜　0912-345-678　｜　台灣・台中</div><h4>個人簡介 / PROFILE</h4><p id="p-summary"></p><h4>學歷 / EDUCATION</h4><p id="p-education"></p><h4>經驗 / EXPERIENCE</h4><p id="p-experience"></p><h4>技能 / SKILLS</h4><p id="p-skills"></p></div>
-<div class="actions"><button id="pdfBtn">下載／列印 PDF</button><button class="secondary" id="copyBtn">複製履歷文字</button></div>
-</div></div></section>
-<section id="pricing"><div class="section-title"><div><h2>選擇適合你的方案</h2><p>先免費體驗，需要更多版型再升級。</p></div></div>
-<div class="pricing"><div class="price-card"><span class="tag">FREE</span><div class="price">NT$0</div><p>適合第一次製作履歷的你。</p><ul><li>基本資料填寫</li><li>三款風格預覽</li><li>列印／另存 PDF</li></ul><button class="secondary" onclick="document.querySelector('#builder').scrollIntoView({behavior:'smooth'})">免費開始</button></div>
-<div class="price-card featured"><span class="tag">PLUS · 示範方案</span><div class="price">NT$99 <small style="font-size:13px;color:#716d8d">/ 次</small></div><p>更多模板與求職文字素材。</p><ul><li>進階模板概念展示</li><li>自傳與求職信範本</li><li>多份履歷管理規劃</li></ul><button id="upgradeBtn">示範解鎖進階方案</button><p class="hint" id="premiumStatus">尚未解鎖</p></div></div>
-<div class="notice">正式商業上線前，需接上第三方金流、伺服器端付款驗證與會員／訂單資料庫。本示範不會收取真實款項，也不會將使用者資料送出。</div>
-</section>
-</div><footer>© 2026 ResumeGo｜讓每一段經歷，都有更好的呈現方式。<br>本網站為微創業課程 MVP 示範，非正式職涯顧問服務。</footer>
-<div class="toast" id="toast"></div>
-<div class="modal" id="modal"><div class="dialog"><h3>✨ 進階方案示範解鎖</h3><p>這是課堂展示用的模擬付款流程。按下確認只會在本機標示「已解鎖」，不會連接金流或扣款。</p><div class="dialog-actions"><button class="secondary" id="cancelModal">返回</button><button id="confirmUnlock">確認示範解鎖</button></div></div></div>
+
+<header>
+  <div class="logo">Resume<span>Go</span></div>
+  <small>打造你的專業履歷</small>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <h1>建立你的專業履歷 ✨</h1>
+    <p>一步一步完成履歷，讓下一個機會看見你的優勢。</p>
+  </div>
+
+  <div class="layout">
+    <section class="panel form-panel">
+      <div style="display:flex;justify-content:space-between">
+        <strong>履歷製作進度</strong>
+        <span id="progressText" class="status">第 1 / 6 步</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="steps">
+        <button class="step active" data-step="0">01 個人資料</button>
+        <button class="step" data-step="1">02 學歷</button>
+        <button class="step" data-step="2">03 工作經歷</button>
+        <button class="step" data-step="3">04 專業技能</button>
+        <button class="step" data-step="4">05 自我介紹</button>
+        <button class="step" data-step="5">06 完成履歷</button>
+      </div>
+
+      <div class="page" data-page="0">
+        <h2>👤 個人基本資料</h2>
+        <p class="hint">先讓企業認識你，填寫基本聯絡資訊。</p>
+        <div class="field">
+          <label>姓名 *</label>
+          <input data-field="name" placeholder="例如：王小明">
+        </div>
+        <div class="two">
+          <div class="field">
+            <label>電子郵件</label>
+            <input data-field="email" type="email" placeholder="example@email.com">
+          </div>
+          <div class="field">
+            <label>聯絡電話</label>
+            <input data-field="phone" placeholder="0912-345-678">
+          </div>
+        </div>
+        <div class="field">
+          <label>所在地區</label>
+          <input data-field="address" placeholder="例如：台中市">
+        </div>
+        <div class="field">
+          <label>應徵職位</label>
+          <input data-field="position" placeholder="例如：行銷企劃專員">
+        </div>
+      </div>
+
+      <div class="page hidden" data-page="1">
+        <h2>🎓 學歷資料</h2>
+        <p class="hint">填寫最高學歷或與應徵職位相關的教育經歷。</p>
+        <div class="field">
+          <label>學校名稱</label>
+          <input data-field="school" placeholder="例如：某某大學">
+        </div>
+        <div class="field">
+          <label>科系名稱</label>
+          <input data-field="major" placeholder="例如：資訊管理學系">
+        </div>
+        <div class="two">
+          <div class="field">
+            <label>學位</label>
+            <select data-field="degree">
+              <option value="">請選擇</option>
+              <option>高中職</option>
+              <option>副學士</option>
+              <option>學士</option>
+              <option>碩士</option>
+              <option>博士</option>
+              <option>其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>畢業年份</label>
+            <input data-field="graduation" placeholder="例如：2026">
+          </div>
+        </div>
+        <div class="field">
+          <label>學習成果或相關經歷</label>
+          <textarea data-field="educationExtra" placeholder="例如：專題研究、競賽、社團活動等。"></textarea>
+        </div>
+      </div>
+
+      <div class="page hidden" data-page="2">
+        <h2>💼 工作經歷</h2>
+        <p class="hint">沒有正式工作經驗也沒關係，可以填寫實習、打工或專案經驗。</p>
+        <div class="field">
+          <label>公司／組織名稱</label>
+          <input data-field="company" placeholder="例如：ABC 科技公司">
+        </div>
+        <div class="field">
+          <label>職位名稱</label>
+          <input data-field="jobTitle" placeholder="例如：行銷助理">
+        </div>
+        <div class="two">
+          <div class="field">
+            <label>開始時間</label>
+            <input data-field="jobStart" type="month">
+          </div>
+          <div class="field">
+            <label>結束時間</label>
+            <input data-field="jobEnd" type="month">
+          </div>
+        </div>
+        <div class="field">
+          <label>工作內容及成果</label>
+          <textarea data-field="jobDescription" placeholder="描述你的工作內容、負責事項及具體成果。"></textarea>
+        </div>
+      </div>
+
+      <div class="page hidden" data-page="3">
+        <h2>⭐ 專業技能</h2>
+        <p class="hint">列出你的專業能力、工具使用經驗及語言能力。</p>
+        <div class="field">
+          <label>專業技能</label>
+          <textarea data-field="skills" placeholder="例如：Excel、PowerPoint、Python、HTML、資料分析。每項技能可用逗號分隔。"></textarea>
+        </div>
+        <div class="field">
+          <label>語言能力</label>
+          <textarea data-field="languages" placeholder="例如：中文（母語）、英文（中等）、日文（初級）。"></textarea>
+        </div>
+        <div class="field">
+          <label>證照及相關資格</label>
+          <textarea data-field="certificates" placeholder="例如：TOEIC、多益、MOS、TQC 等。"></textarea>
+        </div>
+      </div>
+
+      <div class="page hidden" data-page="4">
+        <h2>✍️ 自我介紹</h2>
+        <p class="hint">用簡潔有力的文字，讓企業了解你的個性與優勢。</p>
+        <div class="field">
+          <label>個人簡介</label>
+          <textarea data-field="summary" style="min-height:120px" placeholder="例如：我是一位具備溝通能力與團隊合作精神的求職者，對數位行銷及資訊科技充滿熱忱……"></textarea>
+        </div>
+        <div class="field">
+          <label>自傳及職涯目標</label>
+          <textarea data-field="autobiography" style="min-height:160px" placeholder="分享你的學習歷程、個人特質、工作態度，以及未來職涯規劃。"></textarea>
+        </div>
+      </div>
+
+      <div class="page hidden" data-page="5">
+        <h2>🎉 履歷製作完成！</h2>
+        <p class="hint">請檢查右側履歷預覽，確認資料正確後即可列印或另存為 PDF。</p>
+        <div style="background:var(--light);padding:18px;border-radius:12px">
+          <strong>你的履歷已準備就緒！</strong>
+          <p style="font-size:13px;line-height:1.8">
+            你可以返回前面的步驟修改資料，或使用列印功能將履歷儲存為 PDF。
+          </p>
+          <button class="btn primary" onclick="window.print()">下載／列印 PDF</button>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn secondary" id="prevBtn" disabled>← 上一步</button>
+        <button class="btn primary" id="nextBtn">下一步 →</button>
+      </div>
+      <p class="status" id="saveStatus">資料會自動儲存在這台裝置的瀏覽器。</p>
+    </section>
+
+    <section class="panel">
+      <div class="preview-title">
+        <div>
+          <strong>📄 履歷即時預覽</strong>
+          <div class="status">填寫時會同步更新</div>
+        </div>
+        <button class="btn secondary no-print" onclick="window.print()">PDF</button>
+      </div>
+
+      <div class="theme-options no-print">
+        <button class="theme selected" style="background:#7558dc" data-theme="purple" aria-label="紫色"></button>
+        <button class="theme" style="background:#278b80" data-theme="green" aria-label="綠色"></button>
+        <button class="theme" style="background:#3376bd" data-theme="blue" aria-label="藍色"></button>
+      </div>
+
+      <article class="preview" id="resumePreview">
+        <div class="resume-head">
+          <h1 id="p-name">你的姓名</h1>
+          <p id="p-contact">電子郵件｜電話｜所在地區</p>
+          <p id="p-position">應徵職位</p>
+        </div>
+        <div id="previewSections"></div>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer>© 2026 ResumeGo · 讓每一份努力都有機會被看見。</footer>
+
 <script>
-const ids=['name','role','email','phone','location','summary','education','experience','skills'];
-const $=id=>document.getElementById(id);
-let theme='modern';
-function val(id){return $(id).value.trim()}
-function update(){
- $('p-name').textContent=val('name')||'你的姓名';
- $('p-role').textContent=val('role')||'應徵職稱';
- $('p-contact').textContent=[val('email'),val('phone'),val('location')].filter(Boolean).join('　｜　');
- $('p-summary').textContent=val('summary')||'在這裡呈現你的個人簡介。';
- $('p-education').textContent=val('education')||'請填寫學歷資訊。';
- $('p-experience').textContent=val('experience')||'請填寫工作或專案經驗。';
- $('p-skills').textContent=val('skills')||'請填寫專業技能。';
- $('resume').className='resume '+theme;
+const STORAGE_KEY = "resumego_v2_data";
+
+const fields = [
+"name","email","phone","address","position",
+"school","major","degree","graduation","educationExtra",
+"company","jobTitle","jobStart","jobEnd","jobDescription",
+"skills","languages","certificates","summary","autobiography"
+];
+
+const labels = {
+education:"學歷資料",
+work:"工作經歷",
+skills:"專業技能",
+summary:"個人簡介",
+autobiography:"自傳及職涯目標"
+};
+
+let currentStep = 0;
+let data = {};
+
+function loadData(){
+  try{
+    data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  }catch(e){
+    data = {};
+  }
+
+  fields.forEach(key=>{
+    const el = document.querySelector(`[data-field="${key}"]`);
+    if(el && data[key] !== undefined) el.value = data[key];
+  });
 }
-ids.forEach(id=>$(id).addEventListener('input',update));
-document.querySelectorAll('.template').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.template').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');theme=btn.dataset.theme;update();
-}));
-function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
-$('saveBtn').onclick=()=>{const data={};ids.forEach(id=>data[id]=$(id).value);data.theme=theme;localStorage.setItem('resumego-data',JSON.stringify(data));toast('已儲存於此瀏覽器！')};
-$('clearBtn').onclick=()=>{if(!confirm('確定清空所有欄位？'))return;ids.forEach(id=>$(id).value='');theme='modern';document.querySelectorAll('.template').forEach((b,i)=>b.classList.toggle('active',i===0));update();toast('表單已清空')};
-try{const saved=JSON.parse(localStorage.getItem('resumego-data')||'null');if(saved){ids.forEach(id=>{if(saved[id]!==undefined)$(id).value=saved[id]});if(['modern','coral','fresh'].includes(saved.theme)){theme=saved.theme;document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.theme===theme))}}}catch(e){}
-update();
-$('pdfBtn').onclick=()=>window.print();
-$('copyBtn').onclick=async()=>{const text=`${val('name')}｜${val('role')}\n${val('email')}｜${val('phone')}｜${val('location')}\n\n個人簡介\n${val('summary')}\n\n學歷\n${val('education')}\n\n經驗\n${val('experience')}\n\n技能\n${val('skills')}`;try{await navigator.clipboard.writeText(text);toast('履歷文字已複製！')}catch(e){toast('瀏覽器不允許自動複製，請使用 PDF 列印功能。')}};
-$('upgradeBtn').onclick=()=> $('modal').classList.add('show');
-$('cancelModal').onclick=()=> $('modal').classList.remove('show');
-$('confirmUnlock').onclick=()=>{$('modal').classList.remove('show');$('premiumStatus').textContent='✓ 已示範解鎖（未收款）';$('premiumStatus').style.color='#168b76';toast('示範解鎖成功，未產生任何費用。')};
-$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
+
+function saveData(){
+  fields.forEach(key=>{
+    const el = document.querySelector(`[data-field="${key}"]`);
+    if(el) data[key] = el.value;
+  });
+
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    document.getElementById("saveStatus").textContent =
+      "✓ 已自動儲存於這台裝置的瀏覽器";
+  }catch(e){
+    document.getElementById("saveStatus").textContent =
+      "儲存失敗，請檢查瀏覽器儲存空間或隱私設定。";
+  }
+}
+
+function escapeHTML(value){
+  return String(value || "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function section(title,content){
+  if(!content || !content.trim()) return "";
+  return `<section class="resume-section">
+    <h3>${title}</h3>
+    <p>${escapeHTML(content)}</p>
+  </section>`;
+}
+
+function updatePreview(){
+  saveData();
+
+  document.getElementById("p-name").textContent =
+    data.name || "你的姓名";
+
+  document.getElementById("p-contact").textContent =
+    [data.email,data.phone,data.address].filter(Boolean).join(" ｜ ") ||
+    "電子郵件｜電話｜所在地區";
+
+  document.getElementById("p-position").textContent =
+    data.position || "應徵職位";
+
+  const education = [
+    data.school,data.major,data.degree,data.graduation,
+    data.educationExtra
+  ].filter(Boolean).join("\n");
+
+  const work = [
+    data.company,data.jobTitle,
+    [data.jobStart,data.jobEnd].filter(Boolean).join(" ～ "),
+    data.jobDescription
+  ].filter(Boolean).join("\n");
+
+  const skills = [
+    data.skills ? "專業技能："+data.skills : "",
+    data.languages ? "語言能力："+data.languages : "",
+    data.certificates ? "證照資格："+data.certificates : ""
+  ].filter(Boolean).join("\n");
+
+  document.getElementById("previewSections").innerHTML =
+    section(labels.education,education) +
+    section(labels.work,work) +
+    section(labels.skills,skills) +
+    section(labels.summary,data.summary) +
+    section(labels.autobiography,data.autobiography);
+}
+
+function showStep(step){
+  currentStep = Math.max(0,Math.min(5,step));
+
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.toggle("hidden",
+      Number(page.dataset.page)!==currentStep);
+  });
+
+  document.querySelectorAll(".step").forEach(btn=>{
+    const n = Number(btn.dataset.step);
+    btn.classList.toggle("active",n===currentStep);
+    btn.classList.toggle("done",n<currentStep);
+  });
+
+  document.getElementById("progressBar").style.width =
+    ((currentStep+1)/6*100)+"%";
+
+  document.getElementById("progressText").textContent =
+    `第 ${currentStep+1} / 6 步`;
+
+  document.getElementById("prevBtn").disabled =
+    currentStep===0;
+
+  document.getElementById("nextBtn").textContent =
+    currentStep===5 ? "重新檢查履歷" : "下一步 →";
+
+  if(currentStep===5) updatePreview();
+}
+
+document.querySelectorAll("[data-field]").forEach(el=>{
+  el.addEventListener("input",updatePreview);
+  el.addEventListener("change",updatePreview);
+});
+
+document.querySelectorAll(".step").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    updatePreview();
+    showStep(Number(btn.dataset.step));
+  });
+});
+
+document.getElementById("prevBtn").addEventListener("click",()=>{
+  showStep(currentStep-1);
+});
+
+document.getElementById("nextBtn").addEventListener("click",()=>{
+  if(currentStep===0 && !document.querySelector('[data-field="name"]').value.trim()){
+    alert("請先填寫姓名，再繼續製作履歷。");
+    return;
+  }
+  if(currentStep===5){
+    showStep(0);
+  }else{
+    showStep(currentStep+1);
+  }
+});
+
+const themes = {
+  purple:["#7558dc","#f1edff"],
+  green:["#278b80","#e5f5f1"],
+  blue:["#3376bd","#e8f1fc"]
+};
+
+document.querySelectorAll("[data-theme]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const color = themes[btn.dataset.theme];
+    document.documentElement.style.setProperty("--main",color[0]);
+    document.documentElement.style.setProperty("--light",color[1]);
+    document.querySelectorAll(".theme").forEach(b=>{
+      b.classList.toggle("selected",b===btn);
+    });
+    try{
+      localStorage.setItem("resumego_v2_theme",btn.dataset.theme);
+    }catch(e){}
+  });
+});
+
+function loadTheme(){
+  let theme = "purple";
+  try{
+    theme = localStorage.getItem("resumego_v2_theme") || "purple";
+  }catch(e){}
+  const btn = document.querySelector(`[data-theme="${theme}"]`);
+  if(btn) btn.click();
+}
+
+loadData();
+loadTheme();
+updatePreview();
+showStep(0);
 </script>
-</body></html>
+</body>
+</html>
