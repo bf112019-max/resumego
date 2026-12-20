@@ -28,8 +28,34 @@ header{
   display:flex;justify-content:space-between;align-items:center;
   box-shadow:0 2px 12px #25233a0b;
 }
-.logo{font-size:25px;font-weight:900;color:var(--main)}
-.logo span{color:var(--accent)}
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:900;
+  color:var(--main);
+  letter-spacing:-0.5px;
+}
+
+.logo::before {
+  content:"R";
+  display:inline-grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+  border-radius:11px;
+  background:linear-gradient(135deg,#6550B8,#8874D0);
+  color:white;
+  font-size:23px;
+  font-weight:900;
+  box-shadow:0 4px 10px #6550B833;
+}
+
+.logo span {
+  color:var(--accent);
+}
 header small{color:var(--muted)}
 .container{max-width:1150px;margin:30px auto;padding:0 18px}
 .hero{margin-bottom:25px}
