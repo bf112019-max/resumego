@@ -196,8 +196,9 @@ footer a{color:var(--primary);margin:0 8px}
     <div class="resume-paper" id="resumePreview"></div>
     <div class="actions">
       <button class="btn btn-light" type="button" id="clearBtn">清除本機履歷</button>
-      <button class="btn btn-primary" type="button" id="printBtn">列印／另存 PDF</button>
+      <button class="btn btn-primary" type="button" id="printBtn">下載 PDF</button>
     </div>
+    <p id="pdfStatus" class="hint" role="status" aria-live="polite">支援直接下載 PDF；請保持網路連線。</p>
   </section>
 </main>
 
@@ -211,6 +212,8 @@ footer a{color:var(--primary);margin:0 8px}
 </footer>
 
 
+<!-- PDF 匯出：以畫面轉圖方式保留繁體中文字型與版面 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 const STORAGE_KEY = "resumego_v2_resume";
 
@@ -731,7 +734,7 @@ document.getElementById("nextBtn").addEventListener("click", () => {
   }
 });
 
-document.getElementById("printBtn").addEventListener("click", () => {
+document.getElementById("printBtn").addEventListener("click", async () => {
   if (!data.name.trim()) {
     alert("請先填寫姓名，再匯出履歷。");
     currentStep = 1;
@@ -739,7 +742,54 @@ document.getElementById("printBtn").addEventListener("click", () => {
     return;
   }
 
-  window.print();
+  const button = document.getElementById("printBtn");
+  const status = document.getElementById("pdfStatus");
+  const resume = document.getElementById("resumePreview");
+
+  // 若外部 PDF 程式庫尚未載入，保留原本列印功能作為備援。
+  if (typeof html2pdf === "undefined") {
+    status.textContent = "PDF 匯出工具載入失敗，將改用瀏覽器列印功能。";
+    window.print();
+    return;
+  }
+
+  const safeName = (data.name || "ResumeGo履歷")
+    .replace(/[\\\\/:*?"<>|]/g, "_")
+    .trim();
+
+  button.disabled = true;
+  button.textContent = "正在製作 PDF…";
+  status.textContent = "正在產生 PDF，請稍候，請勿關閉此頁面。";
+
+  try {
+    const options = {
+      margin: [10, 10, 10, 10],
+      filename: safeName + "_履歷.pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        scrollY: 0
+      },
+      jsPDF: {
+        unit: "mm",
+        format: "a4",
+        orientation: "portrait"
+      },
+      pagebreak: { mode: ["css", "legacy"] }
+    };
+
+    await html2pdf().set(options).from(resume).save();
+    status.textContent = "PDF 已產生。若沒有自動開啟，請查看瀏覽器的下載紀錄。";
+  } catch (error) {
+    console.error("PDF 匯出失敗：", error);
+    status.textContent = "PDF 匯出未成功，請確認網路連線後重試，或使用列印功能。";
+    alert("PDF 匯出失敗，請確認網路連線後重試。");
+  } finally {
+    button.disabled = false;
+    button.textContent = "下載 PDF";
+  }
 });
 
 document.getElementById("clearBtn").addEventListener("click", () => {
