@@ -160,12 +160,28 @@ footer a{color:var(--primary);margin:0 8px}
   font-weight:650;
 }
 
-  .pdf-tip {
-  margin-top: 10px;
-  color: #666;
+.pdf-tip {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px;
+  color: #6558e8;
+  background: #f1efff;
+  border-radius: 10px;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
   text-align: center;
+}
+
+@media (max-width: 720px) {
+  .pdf-tip {
+    display: block !important;
+    visibility: visible !important;
+    font-size: 13px;
+    padding: 12px;
+  }
 }
   
 </style>
