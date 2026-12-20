@@ -29,7 +29,7 @@ header{
   box-shadow:0 2px 12px #25233a0b;
 }
 .logo{font-size:25px;font-weight:900;color:var(--main)}
-.logo span{color:#f2a65a}
+.logo span{color:var(--accent)}
 header small{color:var(--muted)}
 .container{max-width:1150px;margin:30px auto;padding:0 18px}
 .hero{margin-bottom:25px}
@@ -316,7 +316,7 @@ footer{text-align:center;color:#999;font-size:12px;padding:35px}
       </div>
 
       <div class="theme-options no-print">
-        <button class="theme selected" style="background:#7558dc" data-theme="purple" aria-label="紫色"></button>
+        <button class="theme selected" style="background:#6550B8" data-theme="purple" aria-label="紫色"></button>
         <button class="theme" style="background:#278b80" data-theme="green" aria-label="綠色"></button>
         <button class="theme" style="background:#3376bd" data-theme="blue" aria-label="藍色"></button>
       </div>
@@ -333,7 +333,7 @@ footer{text-align:center;color:#999;font-size:12px;padding:35px}
   </div>
 </main>
 
-
+<script>
 <footer>© 2026 ResumeGo 履歷製作所 · 打造專業履歷，開啟職涯新篇章。</footer>
 const STORAGE_KEY = "resumego_v2_data";
 
@@ -495,7 +495,7 @@ document.getElementById("nextBtn").addEventListener("click",()=>{
 });
 
 const themes = {
-  purple:["#7558dc","#f1edff"],
+  purple:["#6550B8","#F0ECFA"],
   green:["#278b80","#e5f5f1"],
   blue:["#3376bd","#e8f1fc"]
 };
