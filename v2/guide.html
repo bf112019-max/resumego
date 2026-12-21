@@ -4,125 +4,260 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ResumeGo 使用說明，教你透過七個步驟完成專業履歷。">
-  <title>使用說明｜ResumeGo</title>
+  <meta name="description" content="ResumeGo 履歷製作所使用說明，教你透過七個步驟完成專業履歷、預覽內容及下載 PDF。">
+  <title>使用說明｜ResumeGo 履歷製作所</title>
   <style>
+    :root {
+      --primary: #6558e8;
+      --accent: #f09a63;
+      --bg: #f7f7fc;
+      --ink: #25243a;
+      --muted: #66647a;
+      --border: #e9e7f1;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      background: #f7f7fc;
-      color: #25243a;
+      background: var(--bg);
+      color: var(--ink);
       font-family: Arial, "Noto Sans TC", sans-serif;
       line-height: 1.8;
     }
+
     header {
       background: white;
       padding: 18px 6%;
-      border-bottom: 1px solid #e9e7f1;
+      border-bottom: 1px solid var(--border);
     }
+
     .logo {
-      color: #6558e8;
+      color: var(--primary);
       font-size: 23px;
       font-weight: 800;
       text-decoration: none;
     }
-    .logo span { color: #f09a63; }
+
+    .logo span { color: var(--accent); }
+
     main {
       max-width: 850px;
       margin: 35px auto;
-      padding: 30px;
+      padding: 32px;
       background: white;
-      border: 1px solid #e9e7f1;
+      border: 1px solid var(--border);
       border-radius: 16px;
     }
-    h1 { color: #6558e8; }
-    h2 { margin-top: 25px; font-size: 19px; }
-    p, li { color: #55536a; }
-    a { color: #6558e8; }
+
+    h1 { color: var(--primary); }
+    h2 { margin-top: 30px; font-size: 19px; }
+    p, li { color: var(--muted); }
+
+    a { color: var(--primary); }
+
+    .notice {
+      background: #f1efff;
+      border-left: 4px solid var(--primary);
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .notice p { margin: 5px 0; }
+
     footer {
       text-align: center;
       padding: 25px;
       color: #77758a;
       font-size: 13px;
     }
+
     @media(max-width:600px) {
-      main { margin: 15px; padding: 20px; }
+      main {
+        margin: 15px;
+        padding: 20px;
+      }
+      h1 { font-size: 25px; }
     }
   </style>
 </head>
+
 <body>
+
 <header>
-  <a class="logo" href="index.html">Resume<span>Go</span></a>
+  <a class="logo" href="index.html">
+    Resume<span>Go</span>
+  </a>
 </header>
 
 <main>
-  <h1>ResumeGo 使用說明</h1>
+
+  <h1>ResumeGo 履歷製作所｜使用說明</h1>
 
   <p>
-    ResumeGo 是免費線上履歷製作工具，
-    協助使用者整理個人資料、學歷及工作經歷，
-    並製作可列印或另存 PDF 的履歷。
+    歡迎使用 ResumeGo！
+    本網站提供免費線上履歷製作服務，
+    讓你透過簡單的操作步驟整理個人資料、
+    學歷、工作經歷及專業技能，
+    製作屬於自己的專業履歷。
   </p>
 
-  <h2>一、如何製作履歷？</h2>
+  <div class="notice">
+    <strong>開始之前：</strong>
+    <p>ResumeGo 無須註冊會員即可使用。</p>
+    <p>建議完成履歷後下載 PDF，自行保存備份。</p>
+  </div>
+
+  <h2>一、如何開始製作履歷？</h2>
+
   <ol>
-    <li>選擇現代簡約或專業經典模板。</li>
-    <li>輸入姓名、電子郵件、電話及應徵職位。</li>
-    <li>新增一筆或多筆學歷背景。</li>
-    <li>新增一筆或多筆工作或實習經歷。</li>
-    <li>填寫專業技能及語言能力。</li>
+    <li>進入 ResumeGo 履歷製作首頁。</li>
+    <li>選擇「現代簡約」或「專業經典」模板。</li>
+    <li>輸入姓名、電子郵件、電話及居住地。</li>
+    <li>填寫學歷背景，可新增多筆紀錄。</li>
+    <li>填寫工作或實習經歷，可新增多筆紀錄。</li>
+    <li>整理專業技能及語言能力。</li>
     <li>撰寫自我介紹及專案作品。</li>
-    <li>檢查履歷預覽，確認資料後匯出 PDF。</li>
+    <li>檢查履歷預覽，完成後下載 PDF。</li>
   </ol>
 
-  <h2>二、如何新增學歷及工作經歷？</h2>
+  <h2>二、如何新增及管理學歷？</h2>
+
   <p>
-    在學歷背景或工作經歷步驟中，
-    點擊「新增一筆學歷」或「新增一筆工作經歷」，
-    即可建立新的資料欄位。
-  </p>
-  <p>
-    每筆資料都可以獨立編輯或刪除。
+    進入「學歷背景」步驟，
+    點擊「新增一筆學歷」即可建立新的學歷紀錄。
   </p>
 
-  <h2>三、如何下載履歷？</h2>
   <p>
-    完成資料填寫後，進入履歷預覽，
-    點擊「列印／另存 PDF」。
-    在瀏覽器列印視窗中選擇「另存為 PDF」，
-    即可將履歷儲存至自己的裝置。
+    可以填寫學校名稱、科系、學位、
+    就讀期間及補充說明。
+    每筆學歷都可以分別修改及刪除。
   </p>
 
-  <h2>四、資料會儲存在哪裡？</h2>
+  <h2>三、如何新增及管理工作經歷？</h2>
+
   <p>
-    目前版本使用瀏覽器本機儲存功能，
-    履歷資料保存在目前裝置及瀏覽器中。
-    不同電腦或不同瀏覽器之間不會自動同步。
+    進入「工作經歷」步驟，
+    點擊「新增一筆工作經歷」即可新增紀錄。
   </p>
 
-  <h2>五、如何清除履歷？</h2>
+  <p>
+    可以填寫公司名稱、職稱、工作期間
+    及工作內容與成果。
+    每筆工作經歷都能獨立編輯及刪除。
+  </p>
+
+  <h2>四、如何預覽及下載 PDF？</h2>
+
+  <ol>
+    <li>完成個人資料及履歷內容。</li>
+    <li>進入最後的履歷預覽步驟。</li>
+    <li>檢查姓名、聯絡方式及履歷內容。</li>
+    <li>點擊「下載 PDF」。</li>
+    <li>等待系統產生 PDF，並查看瀏覽器下載紀錄。</li>
+  </ol>
+
+  <div class="notice">
+    <strong>手機下載提醒：</strong>
+    <p>
+      如果從 Instagram 等應用程式開啟網站，
+      建議先使用右上角選單，
+      選擇「在瀏覽器中開啟」。
+    </p>
+    <p>
+      如果下載後沒有立即看到檔案，
+      請檢查手機瀏覽器的下載紀錄或下載資料夾。
+    </p>
+  </div>
+
+  <h2>五、履歷資料會儲存在哪裡？</h2>
+
+  <p>
+    ResumeGo 目前使用瀏覽器本機儲存功能，
+    履歷資料保存在目前裝置的瀏覽器中。
+  </p>
+
+  <ul>
+    <li>不需要註冊會員。</li>
+    <li>資料不會自動同步到其他裝置。</li>
+    <li>更換瀏覽器或裝置，可能無法讀取原本資料。</li>
+    <li>清除瀏覽器網站資料可能導致履歷遺失。</li>
+    <li>無痕模式中的資料不應視為長期保存。</li>
+  </ul>
+
+  <div class="notice">
+    <strong>重要提醒：</strong>
+    <p>
+      ResumeGo 目前不提供雲端備份及跨裝置同步。
+      建議完成履歷後下載 PDF，
+      自行保存重要資料。
+    </p>
+  </div>
+
+  <h2>六、如何清除履歷資料？</h2>
+
   <p>
     在履歷製作頁面點擊「清除本機履歷」，
-    並確認操作，即可刪除本服務目前儲存的履歷資料。
-    清除前請先確認是否需要保留 PDF 備份。
+    並確認操作，即可清除 ResumeGo
+    目前儲存在該瀏覽器的履歷資料。
   </p>
 
-  <h2>六、目前免費提供的功能</h2>
+  <p>
+    清除前請先下載 PDF 備份，
+    避免重要資料遺失。
+  </p>
+
+  <h2>七、目前免費提供的功能</h2>
+
   <ul>
-    <li>兩種履歷模板。</li>
-    <li>七步驟履歷填寫流程。</li>
+    <li>現代簡約及專業經典兩種模板。</li>
+    <li>七步驟履歷製作流程。</li>
     <li>多筆學歷及工作經歷管理。</li>
     <li>履歷即時預覽。</li>
-    <li>本機自動儲存。</li>
-    <li>列印及另存 PDF。</li>
+    <li>瀏覽器本機自動儲存。</li>
+    <li>PDF 履歷匯出。</li>
   </ul>
+
   <p>
     目前上述功能免費使用，無須註冊會員。
-    未來如有收費服務或功能調整，將另行公告。
+    如未來有收費服務或功能調整，
+    將另行公告。
   </p>
 
-  <p><a href="index.html">← 返回 ResumeGo 履歷製作首頁</a></p>
+  <h2>八、常見問題</h2>
+
+  <p><strong>Q：使用 ResumeGo 需要註冊嗎？</strong></p>
+  <p>A：不需要，開啟網站即可開始製作履歷。</p>
+
+  <p><strong>Q：換一台電腦還能看到原本的履歷嗎？</strong></p>
+  <p>A：目前不支援跨裝置同步，建議下載 PDF 保存。</p>
+
+  <p><strong>Q：手機可以製作及下載履歷嗎？</strong></p>
+  <p>A：可以，建議使用一般手機瀏覽器操作。</p>
+
+  <p><strong>Q：履歷資料會自動儲存嗎？</strong></p>
+  <p>A：會，資料會自動儲存在目前瀏覽器的本機儲存空間。</p>
+
+  <p><strong>Q：下載 PDF 失敗怎麼辦？</strong></p>
+  <p>
+    A：請確認網路連線正常，
+    並使用一般瀏覽器重新開啟網站及下載。
+  </p>
+
+  <p>
+    <a href="index.html">← 返回 ResumeGo 履歷製作首頁</a>
+  </p>
+
+  <p>
+    <a href="privacy.html">查看隱私權政策</a>
+  </p>
+
 </main>
 
-<footer>ResumeGo 2.0 · 使用說明</footer>
+<footer>
+  ResumeGo 履歷製作所 · 免費線上履歷製作工具
+</footer>
+
 </body>
 </html>
