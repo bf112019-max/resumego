@@ -233,10 +233,11 @@ footer a{color:var(--primary);margin:0 8px}
   </div>
 
   <p class="pdf-tip">
-    📱 如果你是從 Instagram 開啟本網站，
-    請點擊右上角選單，選擇「在瀏覽器中開啟」，
-    再下載 PDF 履歷。
-  </p>
+  📱 PDF 下載提醒：如果你是從 LINE、Instagram
+  或其他社群 App 開啟本網站，建議先點擊右上角選單，
+  選擇「在瀏覽器中開啟」，
+  再使用 Chrome 或 Safari 下載 PDF 履歷。
+</p>
 
   <p id="pdfStatus" class="hint" role="status" aria-live="polite">
     支援直接下載 PDF；請保持網路連線。
@@ -788,6 +789,21 @@ document.getElementById("printBtn").addEventListener("click", async () => {
   const button = document.getElementById("printBtn");
   const status = document.getElementById("pdfStatus");
   const resume = document.getElementById("resumePreview");
+  // 偵測 LINE 內建瀏覽器
+const isLineBrowser = /Line\//i.test(navigator.userAgent);
+
+if (isLineBrowser) {
+  status.textContent =
+    "偵測到 LINE 內建瀏覽器，請改用外部瀏覽器下載 PDF。";
+
+  alert(
+    "目前使用 LINE 內建瀏覽器。\n\n" +
+    "為確保 PDF 正常下載，請點擊右上角「⋯」，\n" +
+    "選擇「在瀏覽器中開啟」，再重新下載履歷。"
+  );
+
+  return;
+}
 
   // 若外部 PDF 程式庫尚未載入，保留原本列印功能作為備援。
   if (typeof html2pdf === "undefined") {
